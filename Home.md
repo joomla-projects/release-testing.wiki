@@ -20,6 +20,14 @@ Open a terminal or command prompt and run the following command to check if Dock
 ```bash
 docker version && docker compose version
 ```
+## Installation
+
+* Download or clone this repository:
+```bash
+git clone https://github.com/joomla-projects/release-testing.git
+```
+**Windows**
+* Click on the `start.bat` file to start working in a WSL console.
 
 ## Testing with the Joomla! Pre-Release Testing Tool
 
