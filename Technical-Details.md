@@ -3,7 +3,7 @@
 ### Cypress Docker Image
 The `joomla_cypress` Docker container from this testing suite is generated directly on the end user's machine. The docker environment simplifies the setup of **Cypress configurations**, making it easy to run tests for your Joomla sites. The Docker image is based on the `cypress/included:13.14.2` image and is designed to run **Cypress** tests in a graphical environment. The image extends the Cypress base by adding several utilities, including VNC and a text editor, to support end-to-end testing of applications, especially Joomla sites, in a Dockerized environment.
 
-#### Key Components:
+**Key Components:**
 - **Base Image**: `cypress/included:13.14.2`—includes Cypress, a popular testing framework for web applications.
 - **Installed Tools**:
   - `git`: Version control system for managing code.
@@ -12,7 +12,7 @@ The `joomla_cypress` Docker container from this testing suite is generated direc
   - **Sublime Text** - Text Editor: Installed via its official repository for text editing.
 - **User and Permissions Setup**: The Dockerfile recreates the `node` user (which is part of the base Cypress image) with custom user and group IDs. This ensures proper permission handling when running the container as a non-root user.
 
-#### Entrypoint script:
+**Entrypoint script:**
 
 1. **Environment Variable Management**: \
   Loads environment variables from multiple sources, including `.env`, `je2e.env`, and `.secret` files, to configure the container and testing environment.
@@ -29,7 +29,7 @@ The `joomla_cypress` Docker container from this testing suite is generated direc
 5. **Start Services**: \
   The script starts the **VNC server** and **noVNC web server** (for graphical access via browser) along with **Cypress** and supervises them using **supervisord**. The container is designed to run Cypress tests interactively or headlessly with monitoring.
 
-#### Use Cases:
+**Use Cases:**
 1. **End-to-End (E2E) Testing**:  
    The image is designed primarily for E2E testing with Cypress, allowing tests to be executed either headlessly or via a web-based VNC session to view the test execution.
 
