@@ -27,31 +27,31 @@ docker version && docker compose version
 
 ![grafik](https://github.com/user-attachments/assets/57ea9955-13c6-431d-8c5b-373d93109b0c)
 
-#### 1. Remote
+**1. Remote**
 
 This option allows you to run end-to-end (E2E) tests on a remote Joomla site using Cypress.
 - **Usage:** Select this option if you want to test a website hosted remotely (e.g., https://example.com).
 - **How to choose:** `1` -> `Enter` when prompted to select this option.
 
-#### 2. Local
+**2. Local**
 
 This option enables you to run E2E tests on a *local* Joomla site installed within this testing environment with Cypress.
 - **Usage:** Use this when you want to test a Joomla instance that runs in the local web server which is delivered with this test suite and runs automatically within the Docker environment as local environment.
 - **How to choose:** `2` -> `Enter` to run tests on your local site.
 
-#### 3. Manage
+**3. Manage**
 
 This option provides tools to **manage your local Joomla sites** that are running within a **Dockerized local web server** included with this test suite. You can create **new** Joomla sites, **restore** sites from backups, or **delete** existing ones directly within this environment.
 - **Usage:** Choose this if you need to handle site management tasks such as creating or restoring Joomla sites.
 - **How to choose:** `3` -> `Enter` to access site management features.
 
-#### 4. Shutdown
+**4. Shutdown**
 
 If you encounter any issues while running tests or managing sites, this option allows you to **shutdown** the current Docker container stack and start the process again. This is useful for resetting the environment or troubleshooting errors.
 - **Usage:** Select this if you need to restart the testing environment due to problems or errors or if you want to temporarily pause your testing session and free up resources on your computer for the time being.
 - **How to choose:** `4` -> `Enter` to shutdown the container stack.
 
-#### 5. Quit
+**5. Quit**
 
 This option allows you to exit the Joomla E2E Test Suite and shutting down your docker containers gracefully.
 - **Usage:** Choose this option when you are done with testing want to close the program.
