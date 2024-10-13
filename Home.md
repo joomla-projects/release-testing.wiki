@@ -2,6 +2,8 @@
 
 ## Testing with the Joomla! Pre-Release Testing Tool
 
+![grafik](https://github.com/user-attachments/assets/57ea9955-13c6-431d-8c5b-373d93109b0c)
+
 https://github.com/user-attachments/assets/c4db1936-b94b-4d8f-8156-8945b0a8a8b0
 
 ## Testing in headless mode and generate HTML Reports
