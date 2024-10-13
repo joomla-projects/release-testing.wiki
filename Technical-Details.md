@@ -34,7 +34,5 @@ The `joomla_cypress` Docker container from this testing suite is generated direc
    The image is designed primarily for E2E testing with Cypress, allowing tests to be executed either headlessly or via a web-based VNC session to view the test execution.
 
 2. **Remote Access via VNC**:  
-   By using `noVNC`, the image allows users to interact with the Cypress GUI and other utilities inside the container from a web browser, providing a seamless way to monitor and control tests remotely.
-
-3. **Local Development and Debugging**:  
+   By using `noVNC`, the image allows users to interact with the Cypress GUI and other utilities inside the container from a web browser, providing a seamless way to monitor and control tests remotely. \
    Developers can use the provided VNC interface (exposed on port 5800) to access a graphical environment inside the container, making it useful for debugging visual or interaction issues during testing.
