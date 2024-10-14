@@ -36,3 +36,27 @@ The `joomla_cypress` Docker container from this testing suite is generated direc
 2. **Remote Access via VNC**:  
    By using `noVNC`, the image allows users to interact with the Cypress GUI and other utilities inside the container from a web browser, providing a seamless way to monitor and control tests remotely. \
    Developers can use the provided VNC interface (exposed on port 5800) to access a graphical environment inside the container, making it useful for debugging visual or interaction issues during testing.
+
+### Functions - run.sh
+
+**Manage sites**
+
+- `remove-site` \
+  This function helps to remove a Joomla site from the testing tool environment. It deletes the site's files, database, and the temporarly stored API token line in the `.secret` file. \
+  It first checks if the necessary Docker image and container (mysql) is running. \
+  In the next step the user is prompted to select a site from the list.If a valid option is selected, the script checks if the site directory exists.\
+  After confirmation with `y`or `Y` the script proceed with the removal of the site files and database. It also unlinks the site from the web server directory. If an API token for the site exists in the .secret file, it will be removed. \
+  It provides a user-friendly way to manage the Joomla sites within the environment and keep the system clean.
+
+- `update-index.sites` \
+  This function looks in a specific folder (./data/sites/) to find all Joomla sites installed within the testing tool environment.
+
+  It collects the names of these sites, sorts them alphabetically to ensure they appear in order and stores them in a list.
+
+  For each site, the script creates an HTML list item. Each item includes:
+  - A link to the Joomla site.
+  - A link to the site's backend (administrator) interface.
+
+  Finally the updated content is saved in index.php.
+
+  It ensures that the index file is always current and correctly formatted, making it easy to navigate to any Joomla site or its backend interface.
