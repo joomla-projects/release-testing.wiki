@@ -67,6 +67,10 @@ This option allows you to exit the Joomla E2E Test Suite and shutting down your 
 
 https://github.com/user-attachments/assets/c4db1936-b94b-4d8f-8156-8945b0a8a8b0
 
+### Overview Page
+
+You can reach an overview of all available tools via http://localhost:8080 after starting your testing session.
+
 ## Testing in headless mode and generate HTML Reports
 
 https://github.com/user-attachments/assets/7cbc287e-8672-4bcb-b00c-f574d6176429
