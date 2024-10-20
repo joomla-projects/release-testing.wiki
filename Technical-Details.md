@@ -23,10 +23,11 @@ The `joomla_cypress` Docker container from this testing suite is generated direc
 3. **Test Data Symlinking**: \
   Links test data from the Cypress folder in the working directory to the appropriate location in the site directory. This ensures that Cypress has access to the required data during tests.
 
-4. **NPM Dependency Management**: \
-  Installs required NPM dependencies based on the configuration in `package.json`. The script ensures that the dependencies are up to date, reinstalling them if they are older than one day or missing.
+1. **Dependency Management**: \
+  Installs required dependencies via npm or pnpm (default) based on the configuration in `package.json`. The script ensures that the dependencies are up to date, updating them or reinstalling if missing. With the `smart` option enabled in the environment variables (default), they will only be updated if they are older than one day, to reduce container startup time.
+  If `pnpm` is declared in the `PACKAGE_MANAGER_PREFS` environment variable and only a package-lock.json exists, the missing `pnpm-lock.yaml` is automatically generated via the cli import command.
 
-5. **Start Services**: \
+1. **Start Services**: \
   The script starts the **VNC server** and **noVNC web server** (for graphical access via browser) along with **Cypress** and supervises them using **supervisord**. The container is designed to run Cypress tests interactively or headlessly with monitoring.
 
 **Use Cases:**
@@ -42,10 +43,10 @@ The `joomla_cypress` Docker container from this testing suite is generated direc
 **Manage sites**
 
 - `remove-site` \
-  This function helps to remove a Joomla site from the testing tool environment. It deletes the site's files, database, and the temporarly stored API token line in the `.secret` file. \
+  This function helps to remove a Joomla site from the testing tool environment. \
   It first checks if the necessary Docker image and container (mysql) is running. \
-  In the next step the user is prompted to select a site from the list.If a valid option is selected, the script checks if the site directory exists.\
-  After confirmation with `y`or `Y` the script proceed with the removal of the site files and database. It also unlinks the site from the web server directory. If an API token for the site exists in the .secret file, it will be removed. \
+  In the next step the user is prompted to select a site from the list. If a valid option is selected, the script checks if the site directory exists.\
+  After confirmation with `y`or `Y` the script proceed with the removal of the site files and database. It also unlinks the site from the web server directory. If an API token for the site exists in the `.secret` file, it will be removed. \
   It provides a user-friendly way to manage the Joomla sites within the environment and keep the system clean.
 
 - `update-index.sites` \
