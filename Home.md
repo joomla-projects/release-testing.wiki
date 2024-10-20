@@ -3,6 +3,7 @@
 **Release testing** plays a crucial role in the Joomla development cycle. It ensures that new versions of the CMS are stable, almost bug-free, and ready for public use. Minor updates of the Joomla CMS are released as minor updates every six (6) Tuesdays (although the schedule may vary) - [Joomla! Project Roadmap](https://developer.joomla.org/roadmap.html). \
 One week before the official release, a Release Candidate (RC) version is made available for testing and **community participation is essential.**
 
+> [!TIP]
 > **The more people who test, the better the quality of the final release.**
 
 However, manually testing every feature and step can be time-consuming and resource-intensive. That's why we've tried to  develop a **simple and intuitive solution** to streamline the testing process. Our goal is to make testing as easy and accessible as possible.
@@ -105,18 +106,18 @@ DEFAULT_TEST_PROJECT=cms
   - `WEB_LOCAL_PORT` is set by default to '8080', the port used for HTTP traffic. 
   - `WEB_LOCAL_PORT_SSL` is set by default to '4433', used for HTTPS traffic.
 
-  > [!NOTE]
-  > If you are having problems starting up the testing tool and other services are already using the ports on your computer, you can safely enter different ports here and restart.
+> [!NOTE]
+> If you are having problems starting up the testing tool and other services are already using the ports on your computer, you can safely enter different ports here and restart.
 
-  > [!TIP]
-  > If ports `80` and `443` are not already assigned on your system, you can enter them here. This will save you having to type the ports in the address bar of your browser.
+> [!TIP]
+> If ports `80` and `443` are not already assigned on your system, you can enter them here. This will save you having to type the ports in the address bar of your browser.
 
 - `JC_OVERRIDE_CONFIG` and `JC_OVERRIDE_BACKUP`.\
   Normally, the test system automatically ensures that the correct Cypress configuration for running your tests is available in the project folder and is also assigned to the correct test page. Information such as the user name, page URL, passwords and tokens can be adjusted here.
   A backup file of your previous configuration is also created so that you can compare it if you have any problems.
   You can disable both options or each one individually by setting `no` if you require a customised configuration for your tests.
-  > [!NOTE]
-  > If the initial check for the existence of cypress.config.mjs fails (i.e., the file does not exist in your testing project folder), the default one will be copied independent of the setting to ensure that the necessary configuration is in place.
+> [!NOTE]
+> If the initial check for the existence of cypress.config.mjs fails (i.e., the file does not exist in your testing project folder), the default one will be copied independent of the setting to ensure that the necessary configuration is in place.
 
 - `NPM_DEPS_INSTALL` variable is set to `smart` by default. This indicates that if you initiate your testing project on multiple occasions within a 24-hour period, the dependencies will not be updated on each occasion. Alternatively, you may choose to set it to `always`.
 
