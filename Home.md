@@ -74,6 +74,21 @@ You can reach an overview of all available tools via http://localhost:8080 after
 
 ![grafik](https://github.com/user-attachments/assets/9a307ed4-5172-4d28-875b-1ccd8b6e0105)
 
+### MailDev Integration and Usage
+
+The local test suite uses a Docker container with the MailDev tool, which is started automatically. \
+MailDev intercepts outbound emails for testing purposes without sending real emails. It is essential for automated tests that require email validation.
+
+- Use the MailDev web interface at [http://localhost:83](http://localhost:83) to inspect sent emails.
+- The Cypress tests (e.g., in `/cms/tests/cypress/e2e/administrator/components/com_config/Application.cy.js`) use custom commands like:
+  - `cy.maildevDeleteAllMessages()`
+  - `cy.maildevGetAllMessages()`
+  - `cy.maildevGetLastMessage()`
+
+The installed cypress-maildev plugin contains other useful commands, which can be found here. (https://github.com/Clebiez/cypress-maildev)[https://github.com/Clebiez/cypress-maildev].
+
+Access the MailDev tool in the browser within the test environment at `http://maildev:1080`.
+
 ## Advanced configuration options
 
 The **`.env`** file, located in the **`.tools/.env`** folder, contains environment variables that are used to configure various aspects of the test suite. \
